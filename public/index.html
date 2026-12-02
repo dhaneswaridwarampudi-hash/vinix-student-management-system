@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">🎓 StudentHub</div>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#add-student">Add Student</a>
+            <a href="#student-list">Students</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="welcome">
+            <div>
+                <p class="subtitle">STUDENT MANAGEMENT SYSTEM</p>
+                <h1>Welcome to StudentHub</h1>
+                <p>Manage student records easily in one place.</p>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+            <div class="stat-card">
+                <span class="stat-icon">👨‍🎓</span>
+                <h3>Total Students</h3>
+                <p id="total-students">0</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">📚</span>
+                <h3>Total Courses</h3>
+                <p id="total-courses">0</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">✅</span>
+                <h3>Active Students</h3>
+                <p id="active-students">0</p>
+            </div>
+        </section>
+
+        <!-- ADD STUDENT FORM -->
+        <section class="panel" id="add-student">
+            <div class="section-heading">
+                <h2 id="form-heading">Add New Student</h2>
+                <p>Enter the student's information below.</p>
+            </div>
+
+            <form id="student-form">
+                <input type="hidden" id="student-id">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="roll-number">Roll Number</label>
+                        <input type="text" id="roll-number"
+                            placeholder="Enter roll number"
+                            maxlength="30" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="student-name">Full Name</label>
+                        <input type="text" id="student-name"
+                            placeholder="Enter full name"
+                            maxlength="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="student-email">Email Address</label>
+                        <input type="email" id="student-email"
+                            placeholder="Enter email address"
+                            maxlength="254" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="student-phone">Phone Number</label>
+                        <input type="tel" id="student-phone"
+                            placeholder="Enter phone number"
+                            maxlength="20" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="student-course">Course</label>
+                        <select id="student-course" required>
+                            <option value="">Select course</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Business Administration">Business Administration</option>
+                            <option value="Commerce">Commerce</option>
+                            <option value="Engineering">Engineering</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="student-year">Academic Year</label>
+                        <select id="student-year" required>
+                            <option value="">Select year</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn" class="primary-btn">
+                        Add Student
+                    </button>
+
+                    <button type="button" id="cancel-edit"
+                        class="secondary-btn" hidden>
+                        Cancel
+                    </button>
+                </div>
+
+                <p id="form-message" role="status"></p>
+            </form>
+        </section>
+
+        <!-- STUDENT LIST -->
+        <section class="panel" id="student-list">
+            <div class="section-heading">
+                <h2>Student Records</h2>
+                <p>View, search, edit and manage student information.</p>
+            </div>
+
+            <div class="table-tools">
+                <input type="search" id="search-student"
+                    placeholder="Search by name or roll number..."
+                    aria-label="Search students">
+
+                <select id="filter-course" aria-label="Filter by course">
+                    <option value="">All Courses</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Business Administration">Business Administration</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Engineering">Engineering</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll No.</th>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Year</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="student-table-body">
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                No students added yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h3>StudentHub 🎓</h3>
+        <p>Making student management simple and efficient.</p>
+        <p>© 2026 StudentHub. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
